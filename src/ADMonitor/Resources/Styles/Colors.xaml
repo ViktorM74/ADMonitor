@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#1565C0</Color>
+    <Color x:Key="PrimaryLight">#42A5F5</Color>
+    <Color x:Key="PrimaryDark">#0D47A1</Color>
+    <Color x:Key="Secondary">#5C6BC0</Color>
+    <Color x:Key="Accent">#2196F3</Color>
+
+    <Color x:Key="Background">#F0F6FF</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceAlt">#E8F1FE</Color>
+    <Color x:Key="Border">#D6E4FF</Color>
+
+    <Color x:Key="TextPrimary">#0F2B5B</Color>
+    <Color x:Key="TextSecondary">#5A7199</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+
+    <Color x:Key="Success">#2E7D32</Color>
+    <Color x:Key="Warning">#F9A825</Color>
+    <Color x:Key="Danger">#C62828</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Gray100">#F5F9FF</Color>
+    <Color x:Key="Gray200">#E8F1FE</Color>
+    <Color x:Key="Gray300">#D6E4FF</Color>
+    <Color x:Key="Gray400">#90A4C8</Color>
+    <Color x:Key="Gray500">#5A7199</Color>
+    <Color x:Key="Gray600">#3D5278</Color>
+    <Color x:Key="Gray900">#0F2B5B</Color>
+    <Color x:Key="Gray950">#071833</Color>
+
+</ResourceDictionary>

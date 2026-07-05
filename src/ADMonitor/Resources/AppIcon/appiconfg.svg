@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <!-- Heart -->
+  <path fill="#FFFFFF"
+        d="M228 318
+           C228 318 132 252 132 196
+           C132 158 158 138 186 154
+           C204 166 228 196 228 196
+           C228 196 252 166 270 154
+           C298 138 324 158 324 196
+           C324 252 228 318 228 318 Z"/>
+  <!-- ECG rhythm -->
+  <path fill="none"
+        stroke="#E3F2FD"
+        stroke-width="14"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M72 248 H148 L178 188 L208 278 L238 218 L268 248 H384"/>
+  <!-- Pulse dot -->
+  <circle cx="208" cy="278" r="10" fill="#FFFFFF"/>
+</svg>

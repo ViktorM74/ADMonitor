@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+.credentials/
+*.db3
+*.db3-journal
+src/ADMonitor/Resources/Raw/google-oauth.json

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ADMonitor.ViewModels"
+             xmlns:models="clr-namespace:ADMonitor.Core.Models;assembly=ADMonitor.Core"
+             x:Class="ADMonitor.Views.HistoryPage"
+             x:DataType="vm:HistoryViewModel"
+             Title="История">
+
+    <Grid RowDefinitions="Auto,*" Padding="10,6" RowSpacing="8">
+
+        <Picker Grid.Row="0"
+                Title="Период"
+                FontSize="14"
+                HeightRequest="40"
+                ItemsSource="{Binding PeriodOptions}"
+                SelectedItem="{Binding SelectedPeriodOption}"
+                ItemDisplayBinding="{Binding Label}" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="8">
+                <Frame Padding="8,6" CornerRadius="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Давление" FontSize="13" FontAttributes="Bold" />
+                        <GraphicsView Drawable="{Binding PressureChart}"
+                                      HeightRequest="160"
+                                      BackgroundColor="Transparent" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="8,6" CornerRadius="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Пульс" FontSize="13" FontAttributes="Bold" />
+                        <GraphicsView Drawable="{Binding PulseChart}"
+                                      HeightRequest="130"
+                                      BackgroundColor="Transparent" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <CollectionView ItemsSource="{Binding Items}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:BloodPressureMeasurement">
+                            <Frame Margin="0,0,0,4" Padding="10,8" CornerRadius="10">
+                                <Grid ColumnDefinitions="88,*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="0" VerticalOptions="Center">
+                                        <Label Text="{Binding MeasuredAt, StringFormat='{0:dd.MM.yyyy}'}"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource TextPrimary}" />
+                                        <Label Text="{Binding MeasuredAt, StringFormat='{0:HH:mm}'}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Primary}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                                        <Label FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Primary}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0}/{1}">
+                                                    <Binding Path="Systolic" />
+                                                    <Binding Path="Diastolic" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                        <Label Text="{Binding Medications}"
+                                               FontSize="11"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2"
+                                           Text="{Binding Pulse, StringFormat='♥ {0}'}"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Secondary}"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ADMonitor.ViewModels"
+             x:Class="ADMonitor.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Настройки">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Настройки" Style="{StaticResource Headline}" />
+
+            <Frame Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Google Таблица" Style="{StaticResource CardTitle}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Аккаунт"
+                               FontSize="11"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding GoogleAccountEmail, TargetNullValue='Не подключено', FallbackValue='Не подключено'}"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+
+                    <Frame Padding="10,8"
+                           BackgroundColor="{StaticResource SurfaceAlt}"
+                           BorderColor="{StaticResource Primary}"
+                           IsVisible="{Binding IsOAuthNotConfigured}">
+                        <Label Text="{Binding OauthSetupHint}"
+                               FontSize="12"
+                               TextColor="{StaticResource TextPrimary}" />
+                    </Frame>
+
+                    <VerticalStackLayout Spacing="6" IsVisible="{Binding ShowClientIdField}">
+                        <Label Text="Client ID (Desktop app)"
+                               FontSize="11"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Entry Text="{Binding GoogleClientId}"
+                               Placeholder="123456789-abc.apps.googleusercontent.com"
+                               FontSize="14" />
+                        <Label Text="Google Cloud Console → OAuth client ID → Desktop app"
+                               FontSize="11"
+                               TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="Войти через Google"
+                                Command="{Binding SignInGoogleCommand}"
+                                IsVisible="{Binding IsGoogleNotConnected}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        <ActivityIndicator Grid.Column="1"
+                                           IsRunning="{Binding IsBusy}"
+                                           IsVisible="{Binding IsBusy}"
+                                           VerticalOptions="Center"
+                                           HeightRequest="28"
+                                           WidthRequest="28" />
+                    </Grid>
+
+                    <Button Text="Выйти"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SignOutGoogleCommand}"
+                            IsVisible="{Binding IsGoogleConnected}" />
+                    <Button Text="Синхронизировать сейчас"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SyncNowCommand}"
+                            IsVisible="{Binding IsGoogleConnected}" />
+
+                    <Label Text="{Binding StatusMessage}" TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Аптеки" Style="{StaticResource CardTitle}" />
+                    <Picker Title="Город"
+                            ItemsSource="{Binding Cities}"
+                            SelectedItem="{Binding City}" />
+                    <Picker Title="Сервис поиска"
+                            ItemsSource="{Binding Providers}"
+                            SelectedItem="{Binding PharmacyProvider}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Сохранить настройки" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

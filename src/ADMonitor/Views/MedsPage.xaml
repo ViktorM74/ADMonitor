@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ADMonitor.ViewModels"
+             xmlns:models="clr-namespace:ADMonitor.Core.Models;assembly=ADMonitor.Core"
+             x:Class="ADMonitor.Views.MedsPage"
+             x:DataType="vm:MedsViewModel"
+             Title="Лекарства">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+        <Frame Grid.Row="0" Padding="14">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Добавить лекарство" Style="{StaticResource CardTitle}" />
+                <Entry Text="{Binding NewMedicationName}"
+                       Placeholder="Название"
+                       FontSize="14" />
+                <Entry Text="{Binding NewMedicationDosage}"
+                       Placeholder="Дозировка (например, 5 мг)"
+                       FontSize="14" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <CheckBox IsChecked="{Binding NewMedicationIsCycle}" />
+                        <Label Text="Цикл (постоянный приём)"
+                               VerticalOptions="Center"
+                               FontSize="14" />
+                    </HorizontalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Добавить"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding AddMedicationCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <SearchBar Grid.Row="1"
+                   Placeholder="Поиск лекарства"
+                   Text="{Binding SearchQuery}" />
+
+        <Button Grid.Row="2"
+                Text="Найти в аптеках"
+                Command="{Binding FindInPharmacyCommand}" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding FilteredCatalog}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MedicationCatalogItem">
+                    <Frame Margin="0,0,0,8" Padding="14">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                    <Label Text="{Binding IntakeTypeDisplay}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding UseCount, StringFormat='Использовано: {0} раз'}"
+                                           Style="{StaticResource SubHeadline}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1"
+                                        Text="Аптеки"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=OpenPharmacyCommand}"
+                                        CommandParameter="{Binding Name}" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Entry Grid.Column="0"
+                                       Text="{Binding Dosage}"
+                                       Placeholder="Дозировка"
+                                       FontSize="14" />
+                                <Button Grid.Column="1"
+                                        Text="OK"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=SaveMedicationCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+
+                            <Button Text="{Binding IntakeTypeDisplay, StringFormat='Тип: {0}'}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    FontSize="12"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=ToggleCycleCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <VerticalStackLayout Spacing="8" IsVisible="{Binding IsCycle}">
+                                <Label Text="Время приёма"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="{Binding IntakeTimesDisplay}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Primary}" />
+
+                                <CollectionView ItemsSource="{Binding IntakeTimeChips}"
+                                                HeightRequest="36">
+                                    <CollectionView.ItemsLayout>
+                                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="models:MedicationIntakeChip">
+                                            <Button Text="{Binding Time, StringFormat='{0} ×'}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    FontSize="11"
+                                                    Padding="8,4"
+                                                    HeightRequest="32"
+                                                    CornerRadius="8"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=RemoveIntakeTimeCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TimePicker Grid.Column="0"
+                                                Time="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=PendingIntakeTime}"
+                                                Format="HH:mm"
+                                                FontSize="14" />
+                                    <Button Grid.Column="1"
+                                            Text="+"
+                                            WidthRequest="44"
+                                            HeightRequest="38"
+                                            Padding="0"
+                                            FontSize="20"
+                                            CornerRadius="10"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MedsViewModel}}, Path=AddIntakeTimeCommand}"
+                                            CommandParameter="{Binding Name}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

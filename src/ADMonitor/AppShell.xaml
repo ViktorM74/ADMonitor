@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:ADMonitor.Views"
+       xmlns:strings="clr-namespace:ADMonitor.Resources.Strings"
+       x:Class="ADMonitor.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+
+    <TabBar Shell.TabBarUnselectedColor="{StaticResource TextSecondary}"
+            Shell.TabBarForegroundColor="{StaticResource Primary}">
+        <ShellContent Title="{x:Static strings:AppResources.TabEntry}"
+                      Icon="heart_pulse.svg"
+                      ContentTemplate="{DataTemplate views:EntryPage}"
+                      Route="entry" />
+        <ShellContent Title="{x:Static strings:AppResources.TabHistory}"
+                      Icon="heart_pulse.svg"
+                      ContentTemplate="{DataTemplate views:HistoryPage}"
+                      Route="history" />
+        <ShellContent Title="{x:Static strings:AppResources.TabMeds}"
+                      Icon="heart_pulse.svg"
+                      ContentTemplate="{DataTemplate views:MedsPage}"
+                      Route="meds" />
+        <ShellContent Title="{x:Static strings:AppResources.TabSettings}"
+                      Icon="heart_pulse.svg"
+                      ContentTemplate="{DataTemplate views:SettingsPage}"
+                      Route="settings" />
+    </TabBar>
+
+</Shell>

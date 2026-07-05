@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ADMonitor.ViewModels"
+             xmlns:models="clr-namespace:ADMonitor.Core.Models;assembly=ADMonitor.Core"
+             x:Class="ADMonitor.Views.EntryPage"
+             x:DataType="vm:EntryViewModel"
+             Title="{Binding HeaderTitle}">
+
+    <Grid RowDefinitions="*,Auto,Auto" Padding="12,8" RowSpacing="8">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="10">
+
+                <Frame Padding="10,8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="Дата и время"
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding MeasuredAtDisplay}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1"
+                                Text="Edit"
+                                Command="{Binding EditDateTimeCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                FontSize="11"
+                                Padding="10,4"
+                                HeightRequest="32"
+                                MinimumHeightRequest="32"
+                                CornerRadius="8"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Frame>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Frame Grid.Column="0" Padding="8,6" CornerRadius="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Верх."
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalOptions="Center" />
+                            <Entry Text="{Binding SystolicText}"
+                                   Placeholder="120"
+                                   Keyboard="Numeric"
+                                   HorizontalTextAlignment="Center"
+                                   FontSize="26"
+                                   HeightRequest="40" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" Padding="8,6" CornerRadius="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Нижн."
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalOptions="Center" />
+                            <Entry Text="{Binding DiastolicText}"
+                                   Placeholder="80"
+                                   Keyboard="Numeric"
+                                   HorizontalTextAlignment="Center"
+                                   FontSize="26"
+                                   HeightRequest="40" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="2" Padding="8,6" CornerRadius="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Пульс"
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalOptions="Center" />
+                            <Entry Text="{Binding PulseText}"
+                                   Placeholder="70"
+                                   Keyboard="Numeric"
+                                   HorizontalTextAlignment="Center"
+                                   FontSize="26"
+                                   HeightRequest="40" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <Frame Padding="10,8" CornerRadius="12" IsVisible="{Binding HasCycleIntake}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Приём по циклу"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                        <CollectionView ItemsSource="{Binding CycleIntakeGroups}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CycleIntakeTimeGroupViewModel">
+                                    <VerticalStackLayout Spacing="6" Margin="0,0,0,10">
+                                        <Label Text="{Binding Time, StringFormat='{}{0}'}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Primary}" />
+                                        <CollectionView ItemsSource="{Binding Items}">
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:CycleIntakeItemViewModel">
+                                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="0,4">
+                                                        <CheckBox Grid.Column="0"
+                                                                  IsChecked="{Binding IsTaken}"
+                                                                  VerticalOptions="Center" />
+                                                        <Label Grid.Column="1"
+                                                               Text="{Binding DisplayText}"
+                                                               FontSize="14"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{StaticResource TextPrimary}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="10,8" CornerRadius="12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Лекарства"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                            <Entry Grid.Column="0"
+                                   Text="{Binding MedicationInput}"
+                                   Placeholder="Название"
+                                   FontSize="14"
+                                   HeightRequest="38"
+                                   ReturnCommand="{Binding AddMedicationCommand}" />
+                            <Entry Grid.Column="1"
+                                   Text="{Binding MedicationDosageInput}"
+                                   Placeholder="Дозировка"
+                                   FontSize="14"
+                                   HeightRequest="38" />
+                        </Grid>
+                        <Button Text="+"
+                                WidthRequest="44"
+                                HeightRequest="38"
+                                Padding="0"
+                                FontSize="20"
+                                CornerRadius="10"
+                                HorizontalOptions="End"
+                                Command="{Binding AddMedicationCommand}" />
+                        <Label Text="{Binding SelectedMedications}"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               LineBreakMode="WordWrap"
+                               IsVisible="{Binding HasSelectedMedications}" />
+                        <CollectionView ItemsSource="{Binding MedicationSuggestions}"
+                                        HeightRequest="36">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:MedicationCatalogItem">
+                                    <Button Text="{Binding DisplayName}"
+                                            Style="{StaticResource SecondaryButton}"
+                                            FontSize="11"
+                                            Padding="8,4"
+                                            HeightRequest="32"
+                                            CornerRadius="8"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EntryViewModel}}, Path=AddMedicationCommand}"
+                                            CommandParameter="{Binding Name}" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="{Binding StatusMessage}"
+                       FontSize="12"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Frame Grid.Row="1" Padding="10,8" CornerRadius="12">
+            <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                <Label Text="Журнал приёма"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+                <CollectionView Grid.Row="1"
+                                ItemsSource="{Binding MedicationJournal}"
+                                MaximumHeightRequest="140">
+                    <CollectionView.EmptyView>
+                        <Label Text="Сегодня записей нет"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MedicationEntry">
+                            <Grid ColumnDefinitions="48,*" ColumnSpacing="8" Padding="0,3">
+                                <Label Grid.Column="0"
+                                       Text="{Binding TakenAt, StringFormat='{0:HH:mm}'}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding DisplayText}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       LineBreakMode="TailTruncation"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="4">
+            <Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    HeightRequest="48"
+                    CornerRadius="12"
+                    FontSize="16" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HeightRequest="24" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

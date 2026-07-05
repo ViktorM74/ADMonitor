@@ -1,0 +1,8 @@
+<linker>
+  <assembly fullname="ADMonitor" preserve="all" />
+  <assembly fullname="ADMonitor.Infrastructure" preserve="all" />
+  <assembly fullname="Google.Apis.Auth" preserve="all" />
+  <assembly fullname="Google.Apis.Sheets.v4" preserve="all" />
+  <assembly fullname="Google.Apis.Drive.v3" preserve="all" />
+  <assembly fullname="SQLite-net" preserve="all" />
+</linker>
